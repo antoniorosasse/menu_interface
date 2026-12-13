@@ -26,8 +26,8 @@ aponta para a landing do `cnpj_interface` (dev: `http://<host>:8002/site/`).
 
 ## Stack
 
-- Django 5.1.7
-- Python 3.13
+- Django 6.1.4
+- Python 3.15
 - Gunicorn + systemd (produção)
 - SQLite (sessões e admin)
 - Bootstrap 5.3 (via CDN)
@@ -106,8 +106,8 @@ landing vive no `cnpj_interface` (`/site/`), que também responde pelo
 - **Aviso de credenciais no hero**: o *Chat com IA · Empresas* (cnpj/chat)
   exige login, então a home mostra `demo` / `demo` logo abaixo da explicação de
   navegação, com a ressalva de que as consultas do chat são somente-leitura.
-- **Faixa de tecnologias interativa** no rodapé (17 pílulas): Django 5.1 a 6.1,
-  Python 3.13, PostgreSQL 15, MongoDB 8, pgvector, sentence-transformers (Braza),
+- **Faixa de tecnologias interativa** no rodapé (17 pílulas): Django 6.1,
+  Python 3.15, PostgreSQL 18, MongoDB 8, pgvector, sentence-transformers (Braza),
   DB2 (IBM i), JPype/JDBC, DeepSeek, OpenAI SDK, Chart.js, Bootstrap 5.3,
   pandas/pyarrow, Gunicorn, Nginx, Let's Encrypt, Git/GitHub. Cada pílula é um
   `<button>` que abre, no painel logo abaixo da faixa, o uso **real** da tecnologia
