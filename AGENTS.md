@@ -45,7 +45,7 @@ decisoes que nao se reabrem).
 
 ## Stack e arquitetura
 
-- Django **5.1.7** (`requirements.txt`), Python 3.13, venv **`venv`**.
+- Django **6.1.4** (`requirements.txt`), Python 3.15, venv **`venv`**.
 - Bootstrap 5.3.2 + bootstrap-icons por **CDN** (o `menu.html` nao usa
   `extends` nem crispy). SQLite (`db.sqlite3`) **so** para o admin.
 - Pacote Django: **`menu_project/`**; app unico **`core/`**.
