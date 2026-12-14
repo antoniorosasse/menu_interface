@@ -1,4 +1,4 @@
-# /home/neto/menu_interface/core/apps.py
+# ~/menu_interface/core/apps.py
 from django.apps import AppConfig
 
 class CoreConfig(AppConfig):

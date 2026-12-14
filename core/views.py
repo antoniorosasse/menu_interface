@@ -1,4 +1,4 @@
-# /home/neto/menu_interface/core/views.py
+# ~/menu_interface/core/views.py
 """
 View do menu principal.
 

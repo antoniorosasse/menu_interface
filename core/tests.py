@@ -1,4 +1,4 @@
-# /home/neto/menu_interface/core/tests.py
+# ~/menu_interface/core/tests.py
 """
 Testes do menu/portfolio e da pagina de detalhe.
 
