@@ -89,7 +89,7 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'nome': 'Consulta Empresas · Receita Federal',
             'descricao': 'Consulta de CNPJ sobre a base pública da RFB (74,4 milhões de estabelecimentos) com filtros, keyset pagination e estatísticas.',
             'url': urls['cnpj'],
-            'repo': 'https://github.com/antoniorosasse/cnpj_interface',
+            'repo': None,
             'icon': 'bi bi-building',
             'cor': 'primary',
             'imagem': 'cnpj/consulta-filtros.png',
@@ -116,7 +116,7 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'nome': 'Chat com IA · Empresas (Receita Federal)',
             'descricao': 'Pergunte em linguagem natural sobre as empresas da RFB. Pipeline RAG (recuperação vetorial + SQL) com validação em 4 camadas e resposta ancorada nos dados.',
             'url': urls['chat_emp'],
-            'repo': 'https://github.com/antoniorosasse/cnpj_interface',
+            'repo': None,
             'icon': 'bi bi-chat-dots',
             'cor': 'warning',
             'imagem': 'chat-cnpj/chat-1.png',
@@ -141,7 +141,7 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'nome': 'Empresas por proximidade',
             'descricao': 'Encontre estabelecimentos num raio de até 100 km a partir de um CNPJ, CEP, cidade ou coordenada, com a distância em km de cada resultado.',
             'url': urls['proximidade'],
-            'repo': 'https://github.com/antoniorosasse/cnpj_interface',
+            'repo': None,
             'icon': 'bi bi-geo-alt',
             'cor': 'success',
             'imagem': None,
@@ -164,7 +164,7 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'nome': 'Estatísticas da base',
             'descricao': 'Totais pré-agregados da base (74,4 milhões de estabelecimentos): situação, Simples/MEI, Top 10 UFs, porte, natureza jurídica e CNAE.',
             'url': urls['estatisticas'],
-            'repo': 'https://github.com/antoniorosasse/cnpj_interface',
+            'repo': None,
             'icon': 'bi bi-bar-chart-line',
             'cor': 'info',
             'imagem': None,
@@ -399,8 +399,8 @@ TECNOLOGIAS = [
     },
     {
         'nome': 'Git / GitHub',
-        'desc': '4 repositórios públicos com histórico de commits e README '
-                'explicando cada projeto.',
+        'desc': 'Código versionado no GitHub, com histórico de commits e '
+                'README explicando cada projeto.',
         'doc': 'https://github.com/antoniorosasse',
     },
 ]

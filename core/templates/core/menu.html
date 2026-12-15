@@ -250,6 +250,7 @@
                                     {% if projeto.demo %}Ver em produção{% else %}Acessar{% endif %}
                                     <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                                 </a>
+                                {% if projeto.repo %}
                                 <a href="{{ projeto.repo }}"
                                    class="btn btn-outline-secondary btn-acessar"
                                    target="_blank"
@@ -257,6 +258,7 @@
                                    title="Ver código no GitHub">
                                     <i class="bi bi-github" aria-hidden="true"></i>
                                 </a>
+                                {% endif %}
                                 <a href="{% url 'core:detalhe_projeto' projeto.id %}"
                                    class="btn btn-outline-secondary btn-acessar"
                                    title="Ver detalhes do projeto">
@@ -272,6 +274,7 @@
         {% endfor %}
 
         <!-- Repositórios sem card -->
+        {% if repos_sem_card %}
         <section class="ui-section pf-repos">
             <div class="ui-section__head pf-repos__head">
                 <p class="pf-repos__texto">
@@ -291,6 +294,7 @@
                 {% endfor %}
             </div>
         </section>
+        {% endif %}
 
         <!-- Faixa de tecnologias -->
         <section class="ui-section tech-strip" id="tecnologias">

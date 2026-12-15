@@ -71,12 +71,14 @@
                     {% if projeto.demo %}Ver em produção{% else %}Acessar aplicação{% endif %}
                     <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
                 </a>
+                {% if projeto.repo %}
                 <a href="{{ projeto.repo }}"
                    class="btn btn-outline-secondary btn-acessar-grande"
                    target="_blank"
                    rel="noopener">
                     <i class="bi bi-github me-1" aria-hidden="true"></i>Código no GitHub
                 </a>
+                {% endif %}
             </div>
         </header>
 

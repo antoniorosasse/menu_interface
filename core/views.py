@@ -297,9 +297,8 @@ def _montar_contexto(request):
         # voltava para a propria pagina inicial (parecia que o site nao
         # reconhecia o usuario). A sessao e' do cnpj_interface, nao deste site.
         'login_url': f'{cnpj_base}/chat/',
-        'repos_sem_card': [
-            {'nome': 'ProjetoCargaDados', 'descricao': 'ETL em linha de comando: Parquet da Receita Federal -> Postgres/Mongo, e PESSOAS no DB2', 'url': 'https://github.com/antoniorosasse/ProjetoCargaDados'},
-        ],
+        # ProjetoCargaDados agora e' privado; nao expor link publico que daria 404.
+        'repos_sem_card': [],
         'versao': '1.4',
         'ambiente': ambiente_nome,
         'ambiente_cor': ambiente_cor,
