@@ -14,6 +14,7 @@ import logging
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
+from django.conf import settings
 from django.core.cache import cache
 from django.http import Http404
 from django.shortcuts import render
@@ -40,9 +41,7 @@ CACHE_KEY_PREFIX = 'menu_health_'
 CACHE_TTL = 60          # segundos (estado 'online' ou 'lento')
 CACHE_TTL_OFFLINE = 10  # segundos (estado 'offline' - recupera rapido)
 HEALTH_TIMEOUT = 5      # segundos por tentativa
-# Limite entre 'online' e 'lento'. Fica numa constante so porque o docstring
-# de _check_url sempre falou 2s e o codigo comparava com 4000 ms: agora os
-# dois _check_* usam o mesmo numero.
+# Limite entre 'online' e 'lento' (em ms).
 LIMIAR_LENTO_MS = 2000
 
 
@@ -67,47 +66,6 @@ LANDING_URL = os.getenv('LANDING_URL', '').rstrip('/')
 # FONTES_RFB/FONTES_CEP/FONTES_IBGE e o conteudo dos cards moram em
 # core/dados_projetos.py (importados no topo deste modulo).
 
-
-def _check_url(url: str) -> dict:
-    """
-    Faz um HEAD rapido na URL e devolve:
-      {'status': 'online' | 'lento' | 'offline', 'code': int | None, 'ms': int}
-
-    Regras:
-      - Resposta ate 2s                      -> 'online'
-      - Resposta entre 2s e HEALTH_TIMEOUT   -> 'lento'
-      - Erro / timeout / 5xx                 -> 'offline'
-    """
-    import time
-    import urllib.request
-    import urllib.error
-
-    inicio = time.monotonic()
-    req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': 'menu-health/1.0'})
-
-    try:
-        with urllib.request.urlopen(req, timeout=HEALTH_TIMEOUT) as resp:
-            code = resp.status
-    except urllib.error.HTTPError as e:
-        code = e.code
-    except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError):
-        return {'status': 'offline', 'code': None, 'ms': int((time.monotonic() - inicio) * 1000)}
-
-    ms = int((time.monotonic() - inicio) * 1000)
-
-    if code in (200, 301, 302, 401, 403):
-        return {'status': 'online' if ms < LIMIAR_LENTO_MS else 'lento', 'code': code, 'ms': ms}
-    return {'status': 'offline', 'code': code, 'ms': ms}
-
-
-def _check_url_cached(url: str) -> dict:
-    """Versao com cache de 60s para nao martelar os servicos a cada F5."""
-    chave = f'{CACHE_KEY_PREFIX}{url}'
-    resultado = cache.get(chave)
-    if resultado is None:
-        resultado = _check_url(url)
-        cache.set(chave, resultado, CACHE_TTL)
-    return resultado
 
 def _check_health_deep(url: str) -> dict:
     """
@@ -187,7 +145,7 @@ def _montar_contexto(request):
     # ============================================================
     # AMBIENTE
     # ============================================================
-    is_local = os.getenv('DEBUG', 'False') == 'True'
+    is_local = settings.DEBUG
 
     # ============================================================
     # HOST ATUAL

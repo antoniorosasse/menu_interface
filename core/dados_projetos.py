@@ -93,7 +93,7 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'icon': 'bi bi-building',
             'cor': 'primary',
             'imagem': 'cnpj/consulta-filtros.png',
-            'stack': ['Django 6.1', 'PostgreSQL 15', 'psycopg2 (SQL puro)', 'Keyset pagination'],
+            'stack': ['Django 6.1.4', 'PostgreSQL 18.7', 'psycopg2 (SQL puro)', 'Keyset pagination'],
             'destaques': [
                 '74,4M de linhas com keyset pagination (nenhum OFFSET no código)',
                 'Índices parciais (WHERE cd_matriz_filial = 1) e CTE MATERIALIZED',
@@ -120,7 +120,7 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'icon': 'bi bi-chat-dots',
             'cor': 'warning',
             'imagem': 'chat-cnpj/chat-1.png',
-            'stack': ['Django 6.1', 'RAG (pgvector + SQL)', 'DeepSeek', 'MongoDB 8', 'Chart.js'],
+            'stack': ['Django 6.1.4', 'RAG (pgvector + SQL)', 'DeepSeek', 'MongoDB 8', 'Chart.js'],
             'destaques': [
                 'Pipeline SQL com 4 camadas de validação (SELECT-only, sem ;, LIMIT, sem funções perigosas)',
                 'RAG: busca vetorial de CNAE (embeddings Braza, 384 dims) + linhas recuperadas como contexto do LLM',
@@ -147,12 +147,12 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'imagem': None,
             # Mesmo servico do card de consulta: o badge de status seria redundante
             'sem_status': True,
-            'stack': ['Django 6.1', 'PostgreSQL 15', 'Haversine (sem PostGIS)', 'Keyset + salto de página'],
+            'stack': ['Django 6.1.4', 'PostgreSQL 18.7', 'Haversine (sem PostGIS)', 'Keyset + salto de página'],
             'destaques': [
                 'Bounding box + haversine em SQL puro (o servidor não tem PostGIS)',
                 'Paginação keyset com "Página X de Y" e o campo "Ir para a página"',
                 'Filtro de situação cadastral usando a tabela agregada por CEP e situação',
-                'Janela cumulativa por km para não estourar o statement_timeout no PG 16',
+                'Janela cumulativa por km para não estourar o statement_timeout no PostgreSQL',
             ],
             'galeria': [],
             'fontes': FONTES_CEP + FONTES_IBGE,
@@ -170,7 +170,7 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'imagem': None,
             # Mesmo servico do card de consulta: o badge de status seria redundante
             'sem_status': True,
-            'stack': ['Django 6.1', 'PostgreSQL 15', 'c_estatisticas_totais', '<5 ms por consulta'],
+            'stack': ['Django 6.1.4', 'PostgreSQL 18.7', 'c_estatisticas_totais', '<5 ms por consulta'],
             'destaques': [
                 'Lê a tabela pré-agregada c_estatisticas_totais em menos de 5 ms (sem COUNT(*) na base de 74,4M)',
                 'Top 10 UFs, situação, porte, natureza jurídica e CNAE com percentual',
@@ -192,7 +192,7 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'icon': 'bi bi-person-lines-fill',
             'cor': 'success',
             'imagem': 'ibmi-db2/consulta-lista.png',
-            'stack': ['Django 6.0', 'JPype + jt400', 'JDBC', 'DB2 (IBM i)', 'Cache LocMem'],
+            'stack': ['Django 6.1.4', 'JPype + jt400', 'JDBC', 'DB2 (IBM i)', 'Cache LocMem'],
             'destaques': [
                 'Conexão JDBC real a um IBM i remoto (pub400.com), sem ORM',
                 'CRUD completo + export CSV, com validação de CPF e de CEP existente na base',
@@ -220,7 +220,7 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'icon': 'bi bi-robot',
             'cor': 'info',
             'imagem': 'chat-ibmi-db2/chat-1.png',
-            'stack': ['Django 6.0', 'OpenAI SDK', 'DeepSeek', 'DB2 (IBM i)', 'JDBC'],
+            'stack': ['Django 6.1.4', 'OpenAI SDK', 'DeepSeek', 'DB2 (IBM i)', 'JDBC'],
             'destaques': [
                 'Tradução PT-BR -> SQL com contexto da conversa',
                 'Contexto (cidade, UF, status) extraído por IA a cada interação',
@@ -249,7 +249,7 @@ def montar_projetos(urls, status_do_card, portfolio_url):
             'cor': 'secondary',
             'imagem': None,
             'demo': True,
-            'stack': ['Django 5.1', 'Bootstrap 5.3', 'Gunicorn + Nginx', 'Health check (deep)', 'Dark mode'],
+            'stack': ['Django 6.1.4', 'Bootstrap 5.3', 'Gunicorn + Nginx', 'Health check (deep)', 'Dark mode'],
             'destaques': [
                 'Demonstração ao vivo: este site é um dos projetos do portfólio',
                 'Consome o /health/deep/ dos 3 apps (cache 60s online / 10s offline)',
@@ -304,9 +304,9 @@ def montar_secoes(projetos):
 # generica dela (regra em .clinerules/00-projeto.md).
 TECNOLOGIAS = [
     {
-        'nome': 'Django 5.1 a 6.1',
+        'nome': 'Django 6.1.4',
         'desc': 'Framework dos 4 apps: ORM, templates, admin e middleware. '
-                'Versões diferentes por app, do 5.1 deste site ao 6.1 da consulta de CNPJ.',
+                'Todos na mesma versão (6.1.4), no local com Python 3.15 e em produção com Python 3.13.',
         'doc': 'https://docs.djangoproject.com/',
     },
     {
@@ -315,10 +315,10 @@ TECNOLOGIAS = [
         'doc': 'https://docs.python.org/3.13/',
     },
     {
-        'nome': 'PostgreSQL 15',
+        'nome': 'PostgreSQL 18.7',
         'desc': 'Banco da base da Receita Federal: 74,4 milhões de estabelecimentos, '
                 '28 índices e CTEs materializadas para as estatísticas.',
-        'doc': 'https://www.postgresql.org/docs/15/',
+        'doc': 'https://www.postgresql.org/docs/18/',
     },
     {
         'nome': 'MongoDB 8',

@@ -16,6 +16,30 @@ if not SECRET_KEY:
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
+# ==================== PROXY HTTPS / COOKIES / HSTS ====================
+# Atras do nginx (termina o TLS). SECURE_SSL_REDIRECT fica no nginx: o
+# /health/ e' proxy sem X-Forwarded-Proto e um redirect no Django criaria loop.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+
+def _flag_env(nome, padrao):
+    return os.getenv(nome, '1' if padrao else '0').strip().lower() in (
+        '1', 'true', 'yes', 'on')
+
+
+# Em producao (DEBUG=False) cookies so' vao por HTTPS; em dev fica desligado
+# para o runserver http. SECURE_COOKIES=0/1 sobrescreve por ambiente.
+SECURE_COOKIES = _flag_env('SECURE_COOKIES', not DEBUG)
+SESSION_COOKIE_SECURE = SECURE_COOKIES
+CSRF_COOKIE_SECURE = SECURE_COOKIES
+SESSION_COOKIE_HTTPONLY = True
+
+SECURE_HSTS_SECONDS = int(os.getenv(
+    'SECURE_HSTS_SECONDS', '86400' if not DEBUG else '0') or 0)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = _flag_env(
+    'SECURE_HSTS_INCLUDE_SUBDOMAINS', not DEBUG)
+SECURE_HSTS_PRELOAD = _flag_env('SECURE_HSTS_PRELOAD', False)
+
 # ==================== APPS ====================
 INSTALLED_APPS = [
     'django.contrib.admin',
